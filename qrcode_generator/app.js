@@ -160,8 +160,29 @@
         envelope: (t, c, tc) => ({ W: 720, H: 800, qx: 80, qy: 10, qs: 560,
           pre: `<path d="M10 590H710V770a30 30 0 01-30 30H40a30 30 0 01-30-30Z" fill="${c}" /><polyline points="10,590 360,720 710,590" fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width="8" />`,
           post: frameText(360, 772, t, tc, 40) }),
+        card: (t, c, tc) => ({ W: 720, H: 860, qx: 60, qy: 60, qs: 600,
+          pre: `<rect x="8" y="8" width="704" height="844" rx="48" fill="#ffffff" stroke="${c}" stroke-width="16" /><rect x="32" y="32" width="656" height="656" rx="32" fill="${c}" />`,
+          post: frameText(360, 790, t, '#0f172a', 48) }),
+        ticket: (t, c, tc) => ({ W: 720, H: 820, qx: 60, qy: 60, qs: 600,
+          pre: `<path d="M30 20H690V190a55 55 0 000 110v470H30V300a55 55 0 000-110Z" fill="${c}" /><path d="M55 320H665" stroke="#ffffff" stroke-opacity=".55" stroke-width="5" stroke-dasharray="12 12" />`,
+          post: frameText(360, 760, t, tc, 46) }),
+        corner: (t, c) => ({ W: 700, H: 800, qx: 50, qy: 50, qs: 600,
+          pre: `<path d="M50 170V50h120M530 50h120v120M650 630v120H530M170 750H50V630" fill="none" stroke="${c}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />`,
+          post: frameText(350, 785, t, c, 42) }),
+        header: (t, c, tc) => ({ W: 720, H: 840, qx: 60, qy: 180, qs: 600,
+          pre: `<rect width="720" height="840" rx="44" fill="#ffffff" stroke="${c}" stroke-width="12" /><path d="M44 12h632a32 32 0 0132 32v100H12V44a32 32 0 0132-32Z" fill="${c}" />`,
+          post: frameText(360, 112, t, tc, 48) }),
+        circle: (t, c, tc) => ({ W: 760, H: 900, qx: 80, qy: 40, qs: 600,
+          pre: `<circle cx="380" cy="340" r="330" fill="#ffffff" stroke="${c}" stroke-width="18" /><circle cx="380" cy="340" r="300" fill="none" stroke="${c}" stroke-opacity=".22" stroke-width="4" />`,
+          post: `<rect x="75" y="700" width="610" height="120" rx="60" fill="${c}" />${frameText(380, 778, t, tc, 46, 520)}` }),
+        bracket: (t, c) => ({ W: 720, H: 820, qx: 60, qy: 60, qs: 600,
+          pre: `<rect x="12" y="12" width="696" height="696" rx="32" fill="none" stroke="${c}" stroke-width="10" /><path d="M0 760h720" stroke="${c}" stroke-width="12" />`,
+          post: frameText(360, 810, t, c, 42) }),
+        badge: (t, c, tc) => ({ W: 720, H: 820, qx: 60, qy: 60, qs: 600,
+          pre: `<rect width="720" height="820" rx="52" fill="${c}" /><rect x="24" y="24" width="672" height="672" rx="36" fill="#ffffff" />`,
+          post: `<rect x="100" y="724" width="520" height="72" rx="36" fill="#ffffff" />${frameText(360, 773, t, c, 40, 450)}` }),
       };
-      const FRAME_NAMES = { simple: 'Label bottom', top: 'Label top', bubble: 'Speech bubble', pill: 'Pill label', ribbon: 'Ribbon', phone: 'Phone', cup: 'Cup', envelope: 'Envelope' };
+      const FRAME_NAMES = { simple: 'Label bottom', top: 'Label top', bubble: 'Speech bubble', pill: 'Pill label', ribbon: 'Ribbon', phone: 'Phone', cup: 'Cup', envelope: 'Envelope', card: 'Business card', ticket: 'Ticket', corner: 'Corner brackets', header: 'Header banner', circle: 'Circle seal', bracket: 'Open frame', badge: 'Badge label' };
 
       function frameText(x, y, t, fill, max, width) {
         const str = escapeXml(t || '');
@@ -587,7 +608,11 @@ const SHAPES = [['square', 'Square'], ['rounded', 'Rounded'], ['dots', 'Dots'], 
         const b = document.createElement('button');
         b.type = 'button'; b.dataset.shape = id; b.title = name; b.setAttribute('aria-label', name);
         b.className = 'rounded-lg border border-slate-700 hover:border-sky-500 bg-slate-950 p-1.5 cursor-pointer transition';
-        b.innerHTML = `<svg viewBox="0 0 50 50" class="w-full h-auto">${drawModules(SAMPLE, 5, 0, 10, '#94a3b8', id, () => false)}</svg>`;
+        const icon = document.createElement('img');
+        icon.src = `svg/shape-${id}.svg`;
+        icon.alt = '';
+        icon.className = 'w-full h-auto';
+        b.appendChild(icon);
         b.addEventListener('click', () => { state.moduleShape = id; markShapes(); render(); });
         els.shapes.appendChild(b);
       });
@@ -606,7 +631,11 @@ const FRAME_IDS = ['none', ...Object.keys(FRAMES)];
         b.title = FRAME_NAMES[id] || 'No frame'; b.setAttribute('aria-label', b.title);
         b.className = 'rounded-lg border border-slate-700 hover:border-sky-500 bg-slate-950 p-1.5 cursor-pointer transition flex items-center justify-center aspect-square';
         if (id === 'none') {
-          b.innerHTML = '<svg viewBox="0 0 24 24" class="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>';
+          const icon = document.createElement('img');
+          icon.src = 'svg/no-frame.svg';
+          icon.alt = '';
+          icon.className = 'w-6 h-6';
+          b.appendChild(icon);
         } else {
           const mini = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 70" width="100%" height="100%"><rect width="70" height="70" fill="#ffffff" />${drawModules(SAMPLE, 5, 1, 10, '#475569', 'square', () => false)}</svg>`;
           b.innerHTML = applyFrame(mini, id, 't' + id, 'Scan', '#64748b').replace(/ style="[^"]*"/, ' style="width:100%;height:100%"');
