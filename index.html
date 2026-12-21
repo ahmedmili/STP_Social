@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STP – Société Tunisienne de Polystyrène</title>
+<meta name="description" content="Retrouvez la Société Tunisienne de Polystyrène sur le web et les réseaux sociaux.">
+<meta name="theme-color" content="#2B2B2B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --charcoal: #2B2B2B;
+    --charcoal-soft: #383838;
+    --orange: #EF8E38;
+    --orange-deep: #D97A25;
+    --paper: #F5F5F5;
+    --white: #FFFFFF;
+    --muted: #B9B9B9;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--charcoal); }
+  body {
+    min-height: 100vh;
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    color: var(--white);
+    background: var(--charcoal);
+    display: flex;
+    justify-content: center;
+    padding: 0 0 40px;
+  }
+  main { width: 100%; max-width: 460px; }
+
+  .top {
+    background: var(--orange);
+    padding: 40px 24px 84px;
+    text-align: center;
+    border-radius: 0 0 28px 28px;
+  }
+  .logo {
+    width: 128px; height: 128px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: 50%;
+    display: grid; place-items: center;
+    overflow: hidden;
+    box-shadow: 0 0 0 6px rgba(255,255,255,.35);
+  }
+  .logo img { width: 78%; height: auto; display: block; }
+  .logo span { color: var(--charcoal); font-weight: 600; font-size: 34px; letter-spacing: -1px; }
+
+  .identity {
+    margin: -48px 20px 0;
+    background: var(--charcoal);
+    border-radius: 16px;
+    padding: 22px 20px;
+    text-align: center;
+    position: relative;
+  }
+  h1 { font-size: 1.2rem; font-weight: 600; line-height: 1.35; }
+  .ar { margin-top: 4px; color: var(--muted); font-size: .95rem; }
+  .tag { margin-top: 10px; color: var(--orange); font-size: .9rem; font-weight: 500; }
+
+  ul { list-style: none; padding: 0; margin: 20px 20px 0; display: grid; gap: 12px; }
+  a.link {
+    display: flex; align-items: center; gap: 16px;
+    padding: 12px 16px 12px 12px;
+    background: var(--charcoal-soft);
+    border-radius: 12px;
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    border: 2px solid transparent;
+    transition: border-color .15s, background .15s;
+  }
+  a.link:hover { border-color: var(--orange); background: #404040; }
+  a.link:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
+  .ico {
+    width: 44px; height: 44px; flex: none;
+    background: var(--orange);
+    color: var(--charcoal);
+    border-radius: 10px;
+    display: grid; place-items: center;
+  }
+  .ico svg { width: 22px; height: 22px; fill: currentColor; }
+  .label small { display: block; color: var(--muted); font-weight: 400; font-size: .78rem; }
+
+  a.cta {
+    display: block; margin: 20px 20px 0;
+    padding: 15px; text-align: center;
+    background: var(--orange); color: var(--charcoal);
+    font-weight: 600; text-decoration: none;
+    border-radius: 12px;
+  }
+  a.cta:hover { background: var(--orange-deep); }
+  a.cta:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
+
+  footer { margin-top: 28px; text-align: center; color: var(--muted); font-size: .75rem; }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <!-- Put your logo file next to this page and name it logo.png -->
+    <div class="logo">
+      <img src="logo.png" alt="Logo STP" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'STP'}))">
+    </div>
+  </header>
+
+  <section class="identity">
+    <h1>Société Tunisienne de Polystyrène</h1>
+    <p class="ar" lang="ar" dir="rtl">الشركة التونسية للبوليسترين</p>
+    <p class="tag">Solutions en polystyrène expansé</p>
+  </section>
+
+  <ul>
+    <li>
+      <a class="link" href="https://www.stp.com.tn" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 9h-3.1a15.7 15.7 0 00-1.2-5A8 8 0 0118.9 11zM12 4c.8 1 1.6 3 1.8 7h-3.6C10.4 7 11.2 5 12 4zM4.1 13h3.1a15.7 15.7 0 001.2 5A8 8 0 014.1 13zm3.1-2H4.1a8 8 0 014.3-5 15.7 15.7 0 00-1.2 5zM12 20c-.8-1-1.6-3-1.8-7h3.6c-.2 4-1 6-1.8 7zm2.6-2a15.7 15.7 0 001.2-5h3.1a8 8 0 01-4.3 5z"/></svg></span>
+        <span class="label">Site officiel<small>stp.com.tn</small></span>
+      </a>
+    </li>
+    <li>
+      <a class="link" href="https://www.facebook.com/" target="_blank" rel="noopener"> <!-- TODO: replace with STP Facebook page URL -->
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-1 .4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.1-2.4-.1-2.5 0-4.1 1.5-4.1 4.2v2.6H7.600v3.3h2.800V22h3.100z"/></svg></span>
+        <span class="label">Facebook</span>
+      </a>
+    </li>
+    <li>
+      <a class="link" href="https://www.linkedin.com/" target="_blank" rel="noopener"> <!-- TODO: replace with STP LinkedIn page URL -->
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.400 8.500H2V21h3.400V8.500zM3.700 3a2 2 0 100 4 2 2 0 000-4zM21 21v-7c0-3.400-1.800-5-4.200-5-1.900 0-2.800 1.100-3.200 1.800V8.500h-3.400V21h3.400v-6.900c0-1.800.9-2.800 2.300-2.800s2.100 1 2.100 2.800V21H21z"/></svg></span>
+        <span class="label">LinkedIn</span>
+      </a>
+    </li>
+    <li>
+      <a class="link" href="tel:+21636712147">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.600 10.800a15 15 0 006.600 6.600l2.200-2.200c.3-.3.7-.4 1-.2 1.100.4 2.300.6 3.600.6.600 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.300 0 .7-.2 1l-2.300 2.200z"/></svg></span>
+        <span class="label">Appeler<small>+216 36 712 147</small></span>
+      </a>
+    </li>
+    <li>
+      <a class="link" href="mailto:contact@stp.com.tn">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4.200l-8 5-8-5V6l8 5 8-5v2.200z"/></svg></span>
+        <span class="label">Écrire<small>contact@stp.com.tn</small></span>
+      </a>
+    </li>
+  </ul>
+
+  <a class="cta" href="https://www.stp.com.tn" target="_blank" rel="noopener">Demander un devis</a>
+
+  <footer>© Société Tunisienne de Polystyrène</footer>
+</main>
+</body>
+</html>
