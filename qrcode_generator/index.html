@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Code Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200">
+  <div class="max-w-6xl mx-auto px-4 py-6 sm:py-10">
+    <!-- Top Header -->
+    <header class="no-print flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-slate-800/80">
+      <div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-300 text-xs font-semibold tracking-wide">
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+          SCAN-SAFE QR STUDIO
+        </div>
+        <h1 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          QR Code Studio
+        </h1>
+        <p class="mt-1 text-sm text-slate-400">
+          Grid-aligned QR codes with verified structure, 4-module quiet zone, and print-ready card export.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnDownloadSvg" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-100 transition cursor-pointer">
+          Export SVG
+        </button>
+        <button id="btnDownloadPng" type="button" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-xs font-semibold text-slate-950 transition cursor-pointer">
+          Export PNG
+        </button>
+        <button id="btnPrint" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-100 transition cursor-pointer">
+          Print Card
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Studio Grid -->
+    <main class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Controls Column -->
+      <section class="no-print lg:col-span-7 rounded-2xl bg-slate-900/70 border border-slate-800/90 p-5 sm:p-6 space-y-5">
+        <!-- Style templates -->
+        <div><div class="text-xs font-semibold uppercase tracking-wider text-slate-300">Style template</div>
+          <div id="templates" class="mt-2 grid grid-cols-3 sm:grid-cols-6 gap-2"></div></div>
+        <div><div class="text-xs font-semibold uppercase tracking-wider text-slate-300">Frame</div>
+          <div id="frames" class="mt-2 grid grid-cols-5 sm:grid-cols-9 gap-2"></div>
+          <div class="mt-2 grid grid-cols-[1fr_auto] gap-3 items-center">
+            <input id="frameText" type="text" maxlength="24" placeholder="Frame text, e.g. Scan me" class="rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white outline-none" />
+            <input id="frameColor" type="color" class="w-10 h-10 bg-transparent border-0 cursor-pointer" /></div></div>
+        <div><div class="text-xs font-semibold uppercase tracking-wider text-slate-300">QR code style</div>
+          <div id="shapes" class="mt-2 grid grid-cols-4 sm:grid-cols-6 gap-2"></div></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div><label for="eyeShape" class="text-xs font-semibold uppercase tracking-wider text-slate-300">Corner eyes</label>
+            <select id="eyeShape" class="mt-2 w-full rounded-xl bg-slate-950 border border-slate-800 px-3 py-2.5 text-sm text-white outline-none"><option value="square">Square</option><option value="rounded">Rounded</option><option value="circle">Circle</option></select></div>
+          <div class="rounded-xl bg-slate-950/80 border border-slate-800 px-3.5 flex items-center justify-between mt-6">
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-white"><input id="gradToggle" type="checkbox" class="w-4 h-4 accent-sky-500" /> Gradient</label>
+            <input id="fg2Input" type="color" class="w-9 h-9 bg-transparent border-0 cursor-pointer" /></div>
+        </div>
+
+        <!-- Card details -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div><label for="labelInput" class="text-xs font-semibold uppercase tracking-wider text-slate-300">Card label</label>
+            <input id="labelInput" type="text" maxlength="40" placeholder="e.g. MY BRAND" class="mt-2 w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 px-3.5 py-2.5 text-sm text-white outline-none transition" /></div>
+          <div><label for="titleInput" class="text-xs font-semibold uppercase tracking-wider text-slate-300">Card title</label>
+            <input id="titleInput" type="text" maxlength="60" placeholder="e.g. Visit our website" class="mt-2 w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 px-3.5 py-2.5 text-sm text-white outline-none transition" /></div>
+        </div>
+
+        <!-- URL Input -->
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <label for="urlInput" class="text-xs font-semibold uppercase tracking-wider text-slate-300">
+              Target URL
+            </label>
+            <button id="btnResetUrl" type="button" class="text-xs text-sky-400 hover:text-sky-300 font-medium cursor-pointer">
+              Reset all
+            </button>
+          </div>
+          <input
+            id="urlInput"
+            type="url"
+            value=""
+            class="mt-2 w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 px-3.5 py-2.5 text-sm text-white outline-none transition"
+            placeholder="https://example.com"
+          />
+        </div>
+
+        <!-- Scan-Safe Lock & ECC -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-semibold text-white">Scan-Safe Lock</div>
+              <div class="text-xs text-slate-400">Enforces contrast, 4m QZ, alignment &amp; badge cap</div>
+            </div>
+            <input id="scanSafeToggle" type="checkbox" checked class="w-5 h-5 accent-sky-500 rounded cursor-pointer" />
+          </div>
+
+          <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5">
+            <label for="eccSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Error Correction (ECC)
+            </label>
+            <select id="eccSelect" class="mt-1.5 w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white outline-none">
+              <option value="H" selected>H — High (30% recovery, recommended)</option>
+              <option value="Q">Q — Quartile (25% recovery)</option>
+              <option value="M">M — Medium (15% recovery)</option>
+              <option value="L">L — Low (7% recovery)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Colors -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Modules (FG)</div>
+              <div id="fgHex" class="text-xs font-mono text-slate-300 mt-0.5">#0F172A</div>
+            </div>
+            <input id="fgInput" type="color" value="#0f172a" class="w-10 h-10 rounded-lg bg-transparent border-0 cursor-pointer" />
+          </div>
+          <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Background (BG)</div>
+              <div id="bgHex" class="text-xs font-mono text-slate-300 mt-0.5">#FFFFFF</div>
+            </div>
+            <input id="bgInput" type="color" value="#ffffff" class="w-10 h-10 rounded-lg bg-transparent border-0 cursor-pointer" />
+          </div>
+        </div>
+
+        <!-- Center badge controls -->
+        <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <label class="inline-flex items-center gap-2 text-sm font-semibold text-white cursor-pointer">
+              <input id="badgeToggle" type="checkbox" checked class="w-4 h-4 accent-sky-500 rounded cursor-pointer" />
+              Center badge
+            </label>
+            <span id="badgePctLabel" class="text-xs font-mono text-sky-300">14% width</span>
+          </div>
+          <input id="badgeSizeRange" type="range" min="8" max="26" value="14" class="w-full accent-sky-500 cursor-pointer" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <select id="badgeMode" class="rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white outline-none">
+              <option value="text">Text badge</option><option value="logo">Logo image</option></select>
+            <input id="badgeText" type="text" maxlength="6" placeholder="Badge text" class="rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white outline-none" />
+            <label class="flex items-center justify-between rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-slate-300">Badge color
+              <input id="badgeColor" type="color" class="w-8 h-8 bg-transparent border-0 cursor-pointer" /></label>
+            <label class="flex items-center justify-between gap-2 rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-slate-300">Upload logo
+              <input id="logoFile" type="file" accept="image/*" class="text-[11px] max-w-[150px]" /></label>
+            <button id="logoRemove" type="button" class="rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 px-3 py-2 text-xs text-slate-200 cursor-pointer">Remove logo</button>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+            <span>Safe limit: &le; 16% of matrix width with white halo</span>
+            <span id="contrastReadout" class="font-mono text-slate-300">CR: 18.0:1</span>
+          </div>
+        </div>
+
+        <!-- Warning Banner -->
+        <div id="safetyWarning" class="hidden rounded-xl bg-amber-500/10 border border-amber-500/30 px-4 py-3 text-xs text-amber-200 leading-relaxed"></div>
+        <div id="errorBanner" class="hidden rounded-xl bg-rose-500/10 border border-rose-500/30 px-4 py-3 text-xs text-rose-200 leading-relaxed"></div>
+      </section>
+
+      <!-- Preview & Printable Card Column -->
+      <section class="lg:col-span-5">
+        <div class="print-card rounded-3xl bg-slate-900 border border-slate-800 p-5 sm:p-6 shadow-2xl">
+          <!-- Card Header -->
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="inline-flex items-center gap-2"><img id="cardLogo" class="hidden h-7 w-auto rounded bg-white p-0.5" alt="" /><span id="cardLabel" class="text-xs font-extrabold tracking-[0.2em] text-sky-400 uppercase">QR CODE</span></span>
+            <span id="statusBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              SCAN-SAFE
+            </span>
+          </div>
+
+          <!-- Single-Coordinate-Space QR Mount -->
+          <div class="rounded-2xl bg-white p-3 sm:p-4 flex items-center justify-center shadow-inner">
+            <div id="qrMount" class="w-full max-w-[320px] flex items-center justify-center"></div>
+          </div>
+
+          <!-- Diagnostic Strip -->
+          <div id="diagnosticStrip" class="mt-4 rounded-xl bg-slate-950/90 border border-slate-800 px-3.5 py-2.5 text-[11px] font-mono text-slate-300 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span id="diagDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span id="diagTitle" class="font-semibold text-emerald-300">Verified Matrix</span>
+              </div>
+              <span id="diagEngine" class="text-slate-400">Engine: qrcode-generator</span>
+            </div>
+            <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-[10px] text-slate-400">
+              <div id="diagPayload">Payload: 0B</div>
+              <div id="diagVerEcc">Ver: - · ECC: -</div>
+              <div id="diagMatrix">Matrix: -</div>
+              <div id="diagQzCr">QZ: 4m · CR: -</div>
+            </div>
+          </div>
+
+          <!-- Card Footer -->
+          <div class="mt-4 text-center">
+            <div id="cardTitle" class="text-base font-bold text-white print:text-slate-900">QR Code</div>
+            <div id="captionUrl" class="text-xs text-slate-400 break-all mt-0.5">https://example.com</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
