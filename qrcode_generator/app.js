@@ -28,6 +28,7 @@
         eccSelect: document.getElementById('eccSelect'),
         fgInput: document.getElementById('fgInput'),
         bgInput: document.getElementById('bgInput'),
+        transparentToggle: document.getElementById('transparentToggle'),
         fgHex: document.getElementById('fgHex'),
         bgHex: document.getElementById('bgHex'),
         badgeToggle: document.getElementById('badgeToggle'),
@@ -53,7 +54,7 @@
 
       const DEFAULTS = {
         url: DEFAULT_URL, label: 'STP', title: 'Société Tunisienne de Polystyrène',
-        scanSafe: true, ecc: 'H', fg: '#0f172a', bg: '#ffffff',
+        scanSafe: true, ecc: 'H', fg: '#0f172a', bg: '#ffffff', transparent: false,
         badgeEnabled: true, badgePct: 14,
         moduleShape: 'square', eyeShape: 'square', gradient: false, fg2: '#1d4ed8',
         frame: 'none', frameText: 'Scan me', frameColor: '#0f172a',
@@ -371,7 +372,9 @@
 
         const rects = [];
         // Background + 4-module quiet zone
-        rects.push(`<rect x="0" y="0" width="${viewBoxSize}" height="${viewBoxSize}" fill="${escapeXml(bg)}" />`);
+        if (bg && bg !== 'none') {
+          rects.push(`<rect x="0" y="0" width="${viewBoxSize}" height="${viewBoxSize}" fill="${escapeXml(bg)}" />`);
+        }
 
         const n = qrData.count, Q = QUIET_ZONE;
         const fill = state.gradient ? 'url(#qg)' : escapeXml(fg);
@@ -435,6 +438,9 @@
         if (['star', 'heart', 'plus', 'cross', 'sparkle', 'vbars', 'hbars'].includes(state.moduleShape)) {
           warnings.push('Decorative style: scan a printed test with 2-3 phones before publishing.');
         }
+        if (state.transparent) {
+          warnings.push('Transparent output depends on the surface behind it. Keep strong contrast and test the final placement.');
+        }
 
         if (state.scanSafe) {
           if (state.ecc !== 'H') {
@@ -469,7 +475,8 @@
 
         const ratio = contrastRatio(effectiveFg, effectiveBg);
         els.fgHex.textContent = effectiveFg.toUpperCase();
-        els.bgHex.textContent = effectiveBg.toUpperCase();
+        els.bgHex.textContent = state.transparent ? 'Transparent' : effectiveBg.toUpperCase();
+        els.bgInput.disabled = state.transparent;
         els.badgePctLabel.textContent = `${effectiveBadgePct}% width`;
         els.contrastReadout.textContent = `CR: ${ratio.toFixed(2)}:1`;
         els.badgeSizeRange.disabled = !state.badgeEnabled;
@@ -495,7 +502,7 @@
           const rawSvg = buildQrSvgString(
             qrData,
             effectiveFg,
-            effectiveBg,
+            state.transparent ? 'none' : effectiveBg,
             state.badgeEnabled,
             effectiveBadgePct
           )
@@ -551,8 +558,10 @@
           canvas.width = 1200;
           canvas.height = Math.round(1200 * (img.naturalHeight / img.naturalWidth || 1));
           const ctx = canvas.getContext('2d');
-          ctx.fillStyle = state.bg;
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          if (!state.transparent) {
+            ctx.fillStyle = state.bg;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+          }
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
           URL.revokeObjectURL(url);
           const a = document.createElement('a');
@@ -596,6 +605,10 @@
         state.bg = e.target.value;
         render();
       });
+      els.transparentToggle.addEventListener('change', (e) => {
+        state.transparent = e.target.checked;
+        render();
+      });
       els.badgeToggle.addEventListener('change', (e) => {
         state.badgeEnabled = e.target.checked;
         render();
@@ -616,6 +629,8 @@
         els.eccSelect.value = state.ecc;
         els.fgInput.value = state.fg;
         els.bgInput.value = state.bg;
+        els.transparentToggle.checked = Boolean(state.transparent);
+        els.bgInput.disabled = Boolean(state.transparent);
         els.badgeToggle.checked = state.badgeEnabled;
         els.badgeSizeRange.value = state.badgePct;
         els.badgeMode.value = state.badgeMode;

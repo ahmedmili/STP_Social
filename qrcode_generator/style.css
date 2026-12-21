@@ -47,6 +47,7 @@ body {
     }
     #frames button, #shapes button { min-height: 3.5rem; }
     #templates button { min-height: 4.5rem; }
+    #bgInput:disabled { opacity: .45; cursor: not-allowed; }
     .preview-column .print-card { transition: border-color .2s, box-shadow .2s; }
     .preview-column .print-card:hover {
       border-color: rgba(56, 189, 248, .35);
