@@ -1,8 +1,8 @@
-
+﻿
     (function () {
       'use strict';
 
-      const DEFAULT_URL = 'https://example.com';
+      const DEFAULT_URL = 'https://stp.com.tn';
       const STORE = 'qr-studio.v1';
       const QUIET_ZONE = 4; // ISO/IEC 18004 4-module quiet zone
 
@@ -45,12 +45,12 @@
       };
 
       const DEFAULTS = {
-        url: DEFAULT_URL, label: 'QR CODE', title: 'My QR Code',
+        url: DEFAULT_URL, label: 'STP', title: 'Société Tunisienne de Polystyrène',
         scanSafe: true, ecc: 'H', fg: '#0f172a', bg: '#ffffff',
         badgeEnabled: true, badgePct: 14,
         moduleShape: 'square', eyeShape: 'square', gradient: false, fg2: '#1d4ed8',
         frame: 'none', frameText: 'Scan me', frameColor: '#0f172a',
-        badgeMode: 'text', badgeText: 'QR', badgeColor: '#0284c7', logoData: '', logoAspect: 0.56,
+        badgeMode: 'text', badgeText: 'STP', badgeColor: '#0284c7', logoData: '', logoAspect: 0.56,
       };
       const state = Object.assign({}, DEFAULTS);
       try { Object.assign(state, JSON.parse(localStorage.getItem(STORE) || '{}')); } catch (_) {}
