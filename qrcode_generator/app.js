@@ -1,10 +1,17 @@
 ﻿
-    (function () {
+    (async function () {
       'use strict';
 
       const DEFAULT_URL = 'https://stp.com.tn';
       const STORE = 'qr-studio.v1';
       const QUIET_ZONE = 4; // ISO/IEC 18004 4-module quiet zone
+      const FRAME_ARTWORK_DEFS = await fetch('./svg/frame-artwork.svg')
+        .then((response) => {
+          if (!response.ok) throw new Error('Frame artwork could not be loaded.');
+          return response.text();
+        })
+        .then((svg) => (svg.match(/<symbol\b[\s\S]*?<\/symbol>/g) || []).join(''))
+        .catch(() => '');
 
       const els = {
         urlInput: document.getElementById('urlInput'),
@@ -140,20 +147,40 @@
         return out.join('');
       }
 
+      function svgAssetFrame(symbol, qx, qy, qs, captionY, captionSize, captionWidth, captionOnDarkSurface = false) {
+        return (text, color, textColor) => ({
+          W: 720,
+          H: 860,
+          asset: symbol,
+          qx,
+          qy,
+          qs,
+          pre: `<use href="#frame-${symbol}" width="720" height="860" />`,
+          post: frameText(
+            360,
+            captionY,
+            text,
+            captionOnDarkSurface ? textColor : colorOnWhite(color),
+            captionSize,
+            captionWidth
+          ),
+        });
+      }
+
       const FRAMES = {
         simple: (t, c, tc) => ({ W: 680, H: 780, qx: 40, qy: 40, qs: 600, pre: `<rect width="680" height="780" rx="40" fill="${c}" />`, post: frameText(340, 722, t, tc, 54) }),
         top: (t, c, tc) => ({ W: 680, H: 780, qx: 40, qy: 140, qs: 600, pre: `<rect width="680" height="780" rx="40" fill="${c}" />`, post: frameText(340, 96, t, tc, 54) }),
         bubble: (t, c, tc) => ({ W: 680, H: 820, qx: 40, qy: 190, qs: 600,
           pre: `<rect x="20" y="170" width="640" height="640" rx="36" fill="${c}" /><rect x="100" y="10" width="480" height="104" rx="34" fill="${c}" /><polygon points="300,110 340,156 380,110" fill="${c}" />`,
           post: frameText(340, 76, t, tc, 52) }),
-        pill: (t, c) => ({ W: 680, H: 760, qx: 40, qy: 40, qs: 600, pre: `<rect width="680" height="690" rx="40" fill="${c}" />`,
-          post: `<rect x="140" y="620" width="400" height="120" rx="60" fill="#ffffff" stroke="${c}" stroke-width="12" />${frameText(340, 696, t, c, 52, 340)}` }),
+        pill: (t, c) => ({ W: 680, H: 760, qx: 60, qy: 40, qs: 560, pre: `<rect width="680" height="690" rx="40" fill="${c}" />`,
+          post: `<rect x="140" y="620" width="400" height="120" rx="60" fill="#ffffff" stroke="${c}" stroke-width="12" />${frameText(340, 696, t, colorOnWhite(c), 52, 340)}` }),
         ribbon: (t, c, tc) => ({ W: 680, H: 780, qx: 40, qy: 40, qs: 600,
           pre: `<rect x="8" y="8" width="664" height="690" rx="36" fill="none" stroke="${c}" stroke-width="16" />`,
           post: `<polygon points="0,655 680,655 640,715 680,775 0,775 40,715" fill="${c}" />${frameText(340, 730, t, tc, 48)}` }),
         phone: (t, c) => ({ W: 680, H: 900, qx: 40, qy: 120, qs: 600,
           pre: `<rect width="680" height="900" rx="80" fill="${c}" /><rect x="24" y="24" width="632" height="852" rx="60" fill="#ffffff" /><rect x="250" y="44" width="180" height="26" rx="13" fill="${c}" /><rect x="240" y="846" width="200" height="10" rx="5" fill="${c}" />`,
-          post: frameText(340, 792, t, c, 54) }),
+          post: frameText(340, 792, t, colorOnWhite(c), 54) }),
         cup: (t, c, tc) => ({ W: 800, H: 800, qx: 60, qy: 60, qs: 540,
           pre: `<path d="M640 220h30a100 100 0 010 200h-30" fill="none" stroke="${c}" stroke-width="44" /><rect x="20" y="20" width="620" height="700" rx="70" fill="${c}" /><rect x="0" y="735" width="660" height="50" rx="25" fill="${c}" />`,
           post: frameText(330, 668, t, tc, 46, 500) }),
@@ -168,27 +195,47 @@
           post: frameText(360, 760, t, tc, 46) }),
         corner: (t, c) => ({ W: 700, H: 800, qx: 50, qy: 50, qs: 600,
           pre: `<path d="M50 170V50h120M530 50h120v120M650 630v120H530M170 750H50V630" fill="none" stroke="${c}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />`,
-          post: frameText(350, 785, t, c, 42) }),
+          post: frameText(350, 785, t, colorOnWhite(c), 42) }),
         header: (t, c, tc) => ({ W: 720, H: 840, qx: 60, qy: 180, qs: 600,
           pre: `<rect width="720" height="840" rx="44" fill="#ffffff" stroke="${c}" stroke-width="12" /><path d="M44 12h632a32 32 0 0132 32v100H12V44a32 32 0 0132-32Z" fill="${c}" />`,
           post: frameText(360, 112, t, tc, 48) }),
-        circle: (t, c, tc) => ({ W: 760, H: 900, qx: 80, qy: 40, qs: 600,
+        circle: (t, c, tc) => ({ W: 760, H: 900, qx: 160, qy: 120, qs: 440,
           pre: `<circle cx="380" cy="340" r="330" fill="#ffffff" stroke="${c}" stroke-width="18" /><circle cx="380" cy="340" r="300" fill="none" stroke="${c}" stroke-opacity=".22" stroke-width="4" />`,
           post: `<rect x="75" y="700" width="610" height="120" rx="60" fill="${c}" />${frameText(380, 778, t, tc, 46, 520)}` }),
         bracket: (t, c) => ({ W: 720, H: 820, qx: 60, qy: 60, qs: 600,
           pre: `<rect x="12" y="12" width="696" height="696" rx="32" fill="none" stroke="${c}" stroke-width="10" /><path d="M0 760h720" stroke="${c}" stroke-width="12" />`,
-          post: frameText(360, 810, t, c, 42) }),
+          post: frameText(360, 810, t, colorOnWhite(c), 42) }),
         badge: (t, c, tc) => ({ W: 720, H: 820, qx: 60, qy: 60, qs: 600,
           pre: `<rect width="720" height="820" rx="52" fill="${c}" /><rect x="24" y="24" width="672" height="672" rx="36" fill="#ffffff" />`,
-          post: `<rect x="100" y="724" width="520" height="72" rx="36" fill="#ffffff" />${frameText(360, 773, t, c, 40, 450)}` }),
+          post: `<rect x="100" y="724" width="520" height="72" rx="36" fill="#ffffff" />${frameText(360, 773, t, colorOnWhite(c), 40, 450)}` }),
+        monitor: svgAssetFrame('monitor', 60, 55, 600, 838, 36, 520),
+        handheld: svgAssetFrame('handheld', 76, 70, 568, 682, 32, 500),
+        doodle: svgAssetFrame('doodle', 60, 72, 600, 820, 42, 500),
+        cloud: svgAssetFrame('cloud', 110, 230, 500, 820, 40, 460),
+        scooter: svgAssetFrame('scooter', 80, 50, 560, 650, 34, 470),
+        coffee: svgAssetFrame('coffee', 90, 190, 490, 820, 40, 460),
+        gift: svgAssetFrame('gift', 150, 270, 420, 820, 40, 460),
+        receipt: svgAssetFrame('receipt', 80, 46, 560, 830, 34, 480),
+        clipboard: svgAssetFrame('clipboard', 100, 140, 520, 730, 32, 440),
+        notebook: svgAssetFrame('notebook', 160, 130, 470, 815, 38, 440),
+        sketch: svgAssetFrame('sketch', 75, 85, 570, 820, 40, 480),
+        printer: svgAssetFrame('printer', 150, 95, 420, 570, 32, 420, true),
+        camera: svgAssetFrame('camera', 220, 285, 280, 780, 36, 440),
+        box: svgAssetFrame('box', 125, 235, 470, 800, 38, 440),
+        pot: svgAssetFrame('pot', 120, 190, 480, 835, 36, 440),
+        seal: svgAssetFrame('seal', 150, 150, 420, 750, 34, 420, true),
       };
-      const FRAME_NAMES = { simple: 'Label bottom', top: 'Label top', bubble: 'Speech bubble', pill: 'Pill label', ribbon: 'Ribbon', phone: 'Phone', cup: 'Cup', envelope: 'Envelope', card: 'Business card', ticket: 'Ticket', corner: 'Corner brackets', header: 'Header banner', circle: 'Circle seal', bracket: 'Open frame', badge: 'Badge label' };
+      const FRAME_NAMES = { simple: 'Label bottom', top: 'Label top', bubble: 'Speech bubble', pill: 'Pill label', ribbon: 'Ribbon', phone: 'Phone', cup: 'Cup', envelope: 'Envelope', card: 'Business card', ticket: 'Ticket', corner: 'Corner brackets', header: 'Header banner', circle: 'Circle seal', bracket: 'Open frame', badge: 'Badge label', monitor: 'Monitor', handheld: 'Handheld device', doodle: 'Doodle accents', cloud: 'Cloud', scooter: 'Scooter', coffee: 'Coffee cup', gift: 'Gift box', receipt: 'Receipt', clipboard: 'Clipboard', notebook: 'Notebook', sketch: 'Sketch frame', printer: 'Printer', camera: 'Camera', box: 'Parcel box', pot: 'Cooking pot', seal: 'Award seal' };
 
       function frameText(x, y, t, fill, max, width) {
         const str = escapeXml(t || '');
         if (!str) return '';
         const fs = Math.min(max, (width || 520) / (str.length * 0.62));
         return `<text x="${x}" y="${y}" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="${fs.toFixed(1)}" fill="${fill}">${str}</text>`;
+      }
+
+      function colorOnWhite(color) {
+        return contrastRatio(color, '#ffffff') >= 4.5 ? color : '#1f2937';
       }
 
       // Wraps a QR <svg> string (width/height 100%) inside the chosen frame.
@@ -198,10 +245,13 @@
         if (!fn) {
           return inner.replace(' width="100%" height="100%"', ` width="100%" style="display:block;height:auto;aspect-ratio:${vb[1]} / ${vb[2]}"`);
         }
-        const tc = contrastRatio(color, '#ffffff') >= 3 ? '#ffffff' : '#0f172a';
+        const tc = contrastRatio(color, '#ffffff') >= 4.5 ? '#ffffff' : '#0f172a';
         const f = fn(text, color, tc);
+        if (f.asset && !FRAME_ARTWORK_DEFS) {
+          throw new Error('Frame artwork failed to load. Open the generator through a local web server and try again.');
+        }
         const nested = inner.replace(' width="100%" height="100%"', ` x="${f.qx}" y="${f.qy}" width="${f.qs}" height="${f.qs}"`);
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f.W} ${f.H}" width="100%" style="display:block;height:auto;aspect-ratio:${f.W} / ${f.H}" role="img" aria-label="QR code with frame">${f.pre}<clipPath id="qc${uid}"><rect x="${f.qx}" y="${f.qy}" width="${f.qs}" height="${f.qs}" rx="24" /></clipPath><g clip-path="url(#qc${uid})">${nested}</g>${f.post}</svg>`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f.W} ${f.H}" width="100%" style="display:block;height:auto;aspect-ratio:${f.W} / ${f.H}" color="${escapeXml(color)}" role="img" aria-label="QR code with frame"><defs>${FRAME_ARTWORK_DEFS}</defs>${f.pre}<clipPath id="qc${uid}"><rect x="${f.qx}" y="${f.qy}" width="${f.qs}" height="${f.qs}" rx="24" /></clipPath><g clip-path="url(#qc${uid})">${nested}</g>${f.post}</svg>`;
       }
 
       function sizedSvg(str, px) {

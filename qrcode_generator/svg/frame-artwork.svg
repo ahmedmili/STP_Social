@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 860">
+  <symbol id="frame-monitor" viewBox="0 0 720 860">
+    <rect x="34" y="24" width="652" height="690" rx="42" fill="#fff" stroke="currentColor" stroke-width="22"/>
+    <rect x="55" y="46" width="610" height="640" rx="22" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="5"/>
+    <path d="M245 714v52h-95v34h420v-34h-95v-52" fill="currentColor"/>
+    <circle cx="360" cy="701" r="5" fill="currentColor"/>
+  </symbol>
+  <symbol id="frame-handheld" viewBox="0 0 720 860">
+    <rect x="44" y="30" width="632" height="696" rx="76" fill="currentColor"/>
+    <rect x="66" y="52" width="588" height="652" rx="58" fill="#fff"/>
+    <rect x="300" y="42" width="120" height="12" rx="6" fill="#fff" opacity=".8"/>
+    <path d="M286 725v18c0 25 18 45 42 45h64c24 0 42-20 42-45v-18" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round"/>
+    <path d="M442 790c28-25 53-20 71-2l33 33c10 10 10 26 0 36-9 9-23 10-34 2l-16-12-34 8c-28 6-58-2-79-22l-31-29c-12-11-12-30 0-41 11-11 29-12 41-2z" fill="currentColor"/>
+  </symbol>
+  <symbol id="frame-doodle" viewBox="0 0 720 860">
+    <rect x="44" y="52" width="632" height="672" rx="34" fill="#fff" stroke="currentColor" stroke-width="13"/>
+    <path d="M26 164l28-30m-18 69 35-18M635 35l-12 38m42-18-34 22M663 658l33 21m-55 3 20 36M42 676l-24 29m50-16-4 39" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+    <path d="M93 45l8 18 18 8-18 8-8 18-8-18-18-8 18-8zm526 82l7 16 16 7-16 7-7 16-7-16-16-7 16-7zM90 600l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="currentColor"/>
+  </symbol>
+  <symbol id="frame-cloud" viewBox="0 0 720 860">
+    <rect x="55" y="224" width="610" height="542" rx="42" fill="#fff" stroke="currentColor" stroke-width="14"/>
+    <path d="M126 224c-41 0-74-32-74-72 0-39 31-71 70-73 14-48 58-82 110-82 41 0 77 20 97 52 20-19 47-30 77-30 54 0 99 39 107 91 47 4 84 43 84 91 0 8-1 15-3 23z" transform="translate(0 79)" fill="#fff" stroke="currentColor" stroke-width="14" stroke-linejoin="round"/>
+    <path d="M180 60c8-20 8-36 0-54m180 42c8-20 8-36 0-54m180 66c8-20 8-36 0-54" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="frame-scooter" viewBox="0 0 720 860">
+    <rect x="58" y="24" width="604" height="628" rx="34" fill="#fff" stroke="currentColor" stroke-width="16"/>
+    <path d="M90 692h240l80 24h115c26 0 44 20 44 44H365l-70-28H95" fill="currentColor"/>
+    <circle cx="182" cy="770" r="54" fill="#fff" stroke="currentColor" stroke-width="22"/>
+    <circle cx="532" cy="770" r="54" fill="#fff" stroke="currentColor" stroke-width="22"/>
+    <path d="M452 696l-5-150-68-76m68 76 91-6m-103-73h61m-62 0-2-32h46" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M108 76h504" stroke="currentColor" stroke-opacity=".18" stroke-width="7"/>
+  </symbol>
+  <symbol id="frame-coffee" viewBox="0 0 720 860">
+    <path d="M285 100c-34-42 28-54-2-94m150 94c-34-42 28-54-2-94m-76 94c-34-42 28-54-2-94" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/>
+    <path d="M598 285h34c65 0 65 115 0 115h-34" fill="none" stroke="currentColor" stroke-width="30"/>
+    <rect x="65" y="142" width="540" height="548" rx="68" fill="#fff" stroke="currentColor" stroke-width="22"/>
+    <path d="M88 665h494m-445 55h396" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/>
+    <path d="M118 170h432" stroke="currentColor" stroke-opacity=".2" stroke-width="7"/>
+  </symbol>
+  <symbol id="frame-gift" viewBox="0 0 720 860">
+    <rect x="58" y="168" width="604" height="552" rx="30" fill="#fff" stroke="currentColor" stroke-width="18"/>
+    <rect x="34" y="152" width="652" height="104" rx="24" fill="currentColor"/>
+    <path d="M360 152v568M319 152c-104-12-127-103-70-118 52-14 94 59 111 118zm82 0c104-12 127-103 70-118-52-14-94 59-111 118z" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="frame-receipt" viewBox="0 0 720 860">
+    <path d="M70 30h580v736l-36-22-36 22-36-22-36 22-36-22-36 22-36-22-36 22-36-22-36 22-36-22-36 22-36-22-36 22-36-22-36 22-36-22-36 22V30z" fill="#fff" stroke="currentColor" stroke-width="17" stroke-linejoin="round"/>
+    <path d="M110 82h500" stroke="currentColor" stroke-opacity=".2" stroke-width="8" stroke-dasharray="12 12"/>
+  </symbol>
+  <symbol id="frame-clipboard" viewBox="0 0 720 860">
+    <rect x="55" y="88" width="610" height="672" rx="32" fill="#fff" stroke="currentColor" stroke-width="20"/>
+    <path d="M265 114V75c0-35 28-63 63-63h64c35 0 63 28 63 63v39" fill="#fff" stroke="currentColor" stroke-width="20"/>
+    <rect x="286" y="37" width="148" height="76" rx="18" fill="currentColor"/>
+  </symbol>
+  <symbol id="frame-notebook" viewBox="0 0 720 860">
+    <rect x="82" y="30" width="576" height="700" rx="22" fill="#fff" stroke="currentColor" stroke-width="18"/>
+    <path d="M150 40v680" stroke="currentColor" stroke-width="8" stroke-dasharray="3 18"/>
+    <g fill="#fff" stroke="currentColor" stroke-width="10"><circle cx="92" cy="122" r="24"/><circle cx="92" cy="262" r="24"/><circle cx="92" cy="402" r="24"/><circle cx="92" cy="542" r="24"/><circle cx="92" cy="682" r="24"/></g>
+  </symbol>
+  <symbol id="frame-sketch" viewBox="0 0 720 860">
+    <rect x="56" y="54" width="608" height="650" rx="28" fill="#fff" stroke="currentColor" stroke-width="10" stroke-dasharray="20 12"/>
+    <path d="M44 152l18-28m-2 62 29-20m531 392 34 12m-48 31 17 32M79 706l-18 28m552-662 23 25" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
+    <path d="M108 42l9 20 20 9-20 9-9 20-9-20-20-9 20-9zm510 68 7 16 16 7-16 7-7 16-7-16-16-7 16-7z" fill="currentColor"/>
+  </symbol>
+  <symbol id="frame-printer" viewBox="0 0 720 860">
+    <path d="M138 82h444v494H138z" fill="#fff" stroke="currentColor" stroke-width="18"/>
+    <path d="M78 516h564c35 0 54 24 54 58v151H24V574c0-34 19-58 54-58z" fill="currentColor"/>
+    <path d="M128 604h464v172H128z" fill="#fff" stroke="currentColor" stroke-width="14"/>
+    <circle cx="592" cy="566" r="12" fill="#fff"/>
+  </symbol>
+  <symbol id="frame-camera" viewBox="0 0 720 860">
+    <path d="M82 160h556c31 0 56 25 56 56v418c0 31-25 56-56 56H82c-31 0-56-25-56-56V216c0-31 25-56 56-56z" fill="#fff" stroke="currentColor" stroke-width="20"/>
+    <path d="M205 160l42-74h225l42 74" fill="currentColor"/>
+    <circle cx="360" cy="425" r="213" fill="#fff" stroke="currentColor" stroke-width="18"/>
+  </symbol>
+  <symbol id="frame-box" viewBox="0 0 720 860">
+    <path d="M58 230 360 54 662 230z" fill="currentColor" opacity=".15" stroke="currentColor" stroke-width="18" stroke-linejoin="round"/>
+    <rect x="58" y="230" width="604" height="500" fill="#fff" stroke="currentColor" stroke-width="18"/>
+    <path d="M58 230h604" stroke="currentColor" stroke-width="14"/>
+  </symbol>
+  <symbol id="frame-pot" viewBox="0 0 720 860">
+    <path d="M279 94c-26-34 24-50 0-83m162 83c-26-34 24-50 0-83" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>
+    <rect x="94" y="168" width="532" height="526" rx="58" fill="#fff" stroke="currentColor" stroke-width="20"/>
+    <path d="M94 300H34v178h60m532-178h60v178h-60M226 154v-42h268v42" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M146 724h428m-356 42h284" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="frame-seal" viewBox="0 0 720 860">
+    <circle cx="360" cy="360" r="322" fill="#fff" stroke="currentColor" stroke-width="22"/>
+    <circle cx="360" cy="360" r="290" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="5 14"/>
+    <path d="M145 704h430v50l-62 68-153-64-153 64-62-68z" fill="currentColor"/>
+    <rect x="126" y="700" width="468" height="74" rx="16" fill="currentColor"/>
+  </symbol>
+</svg>
