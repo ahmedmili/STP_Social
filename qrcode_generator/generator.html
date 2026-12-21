@@ -13,7 +13,6 @@
 </head>
 <body class="min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200">
   <div class="max-w-6xl mx-auto px-4 py-6 sm:py-10">
-    <a href="index.html" class="no-print inline-block mb-4 text-xs text-sky-400 hover:text-sky-300">← STP link page</a>
     <!-- Top Header -->
     <header class="no-print flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-slate-800/80">
       <div>
@@ -42,20 +41,20 @@
     </header>
 
     <!-- Main Studio Grid -->
-    <main class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <main class="studio-layout mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <!-- Controls Column -->
-      <section class="no-print lg:col-span-7 rounded-2xl bg-slate-900/70 border border-slate-800/90 p-5 sm:p-6 space-y-5">
+      <section class="studio-controls no-print lg:col-span-7 rounded-2xl bg-slate-900/70 border border-slate-800/90 p-5 sm:p-6">
         <!-- Style templates -->
-        <div><div class="text-xs font-semibold uppercase tracking-wider text-slate-300">Style template</div>
+        <div class="control-block" data-step="02"><div class="text-xs font-semibold uppercase tracking-wider text-slate-300">Style template</div>
           <div id="templates" class="mt-2 grid grid-cols-3 sm:grid-cols-6 gap-2"></div></div>
-        <div><div class="text-xs font-semibold uppercase tracking-wider text-slate-300">Frame</div>
+        <div class="control-block" data-step="03"><div class="text-xs font-semibold uppercase tracking-wider text-slate-300">Frame</div>
           <div id="frames" class="mt-2 grid grid-cols-5 sm:grid-cols-9 gap-2"></div>
           <div class="mt-2 grid grid-cols-[1fr_auto] gap-3 items-center">
-            <input id="frameText" type="text" maxlength="24" placeholder="Frame text, e.g. Scan me" class="rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white outline-none" />
-            <input id="frameColor" type="color" class="w-10 h-10 bg-transparent border-0 cursor-pointer" /></div></div>
-        <div><div class="text-xs font-semibold uppercase tracking-wider text-slate-300">QR code style</div>
+            <input id="frameText" type="text" maxlength="24" aria-label="Frame text" placeholder="Frame text, e.g. Scan me" class="rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white outline-none" />
+            <input id="frameColor" type="color" aria-label="Frame color" class="w-10 h-10 bg-transparent border-0 cursor-pointer" /></div></div>
+        <div class="control-block" data-step="04"><div class="text-xs font-semibold uppercase tracking-wider text-slate-300">QR code style</div>
           <div id="shapes" class="mt-2 grid grid-cols-4 sm:grid-cols-6 gap-2"></div></div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="control-block grid grid-cols-1 sm:grid-cols-2 gap-4" data-step="05">
           <div><label for="eyeShape" class="text-xs font-semibold uppercase tracking-wider text-slate-300">Corner eyes</label>
             <select id="eyeShape" class="mt-2 w-full rounded-xl bg-slate-950 border border-slate-800 px-3 py-2.5 text-sm text-white outline-none"><option value="square">Square</option><option value="rounded">Rounded</option><option value="circle">Circle</option></select></div>
           <div class="rounded-xl bg-slate-950/80 border border-slate-800 px-3.5 flex items-center justify-between mt-6">
@@ -64,7 +63,7 @@
         </div>
 
         <!-- Card details -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="control-block grid grid-cols-1 sm:grid-cols-2 gap-4" data-step="06">
           <div><label for="labelInput" class="text-xs font-semibold uppercase tracking-wider text-slate-300">Card label</label>
             <input id="labelInput" type="text" maxlength="40" placeholder="e.g. MY BRAND" class="mt-2 w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 px-3.5 py-2.5 text-sm text-white outline-none transition" /></div>
           <div><label for="titleInput" class="text-xs font-semibold uppercase tracking-wider text-slate-300">Card title</label>
@@ -72,10 +71,10 @@
         </div>
 
         <!-- URL Input -->
-        <div>
+        <div class="control-block" data-step="01">
           <div class="flex items-center justify-between gap-2">
             <label for="urlInput" class="text-xs font-semibold uppercase tracking-wider text-slate-300">
-              Target URL
+              Link to encode
             </label>
             <button id="btnResetUrl" type="button" class="text-xs text-sky-400 hover:text-sky-300 font-medium cursor-pointer">
               Reset all
@@ -83,21 +82,25 @@
           </div>
           <input
             id="urlInput"
-            type="url"
+            type="text"
+            inputmode="url"
+            spellcheck="false"
+            autocapitalize="off"
             value=""
             class="mt-2 w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 px-3.5 py-2.5 text-sm text-white outline-none transition"
             placeholder="https://example.com"
           />
+          <p class="mt-2 text-xs text-slate-400">Paste a website, phone, email, or other link. The QR updates as you type.</p>
         </div>
 
         <!-- Scan-Safe Lock & ECC -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="control-block grid grid-cols-1 sm:grid-cols-2 gap-4" data-step="09">
           <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 flex items-center justify-between gap-3">
             <div>
               <div class="text-sm font-semibold text-white">Scan-Safe Lock</div>
               <div class="text-xs text-slate-400">Enforces contrast, 4m QZ, alignment &amp; badge cap</div>
             </div>
-            <input id="scanSafeToggle" type="checkbox" checked class="w-5 h-5 accent-sky-500 rounded cursor-pointer" />
+            <input id="scanSafeToggle" type="checkbox" checked aria-label="Enable scan-safe settings" class="w-5 h-5 accent-sky-500 rounded cursor-pointer" />
           </div>
 
           <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5">
@@ -114,25 +117,25 @@
         </div>
 
         <!-- Colors -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="control-block grid grid-cols-1 sm:grid-cols-2 gap-4" data-step="07">
           <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 flex items-center justify-between">
             <div>
               <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Modules (FG)</div>
               <div id="fgHex" class="text-xs font-mono text-slate-300 mt-0.5">#0F172A</div>
             </div>
-            <input id="fgInput" type="color" value="#0f172a" class="w-10 h-10 rounded-lg bg-transparent border-0 cursor-pointer" />
+            <input id="fgInput" type="color" aria-label="QR code color" value="#0f172a" class="w-10 h-10 rounded-lg bg-transparent border-0 cursor-pointer" />
           </div>
           <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 flex items-center justify-between">
             <div>
               <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Background (BG)</div>
               <div id="bgHex" class="text-xs font-mono text-slate-300 mt-0.5">#FFFFFF</div>
             </div>
-            <input id="bgInput" type="color" value="#ffffff" class="w-10 h-10 rounded-lg bg-transparent border-0 cursor-pointer" />
+            <input id="bgInput" type="color" aria-label="QR background color" value="#ffffff" class="w-10 h-10 rounded-lg bg-transparent border-0 cursor-pointer" />
           </div>
         </div>
 
         <!-- Center badge controls -->
-        <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-4 space-y-3">
+        <div class="control-block rounded-xl bg-slate-950/80 border border-slate-800 p-4 space-y-3" data-step="08">
           <div class="flex items-center justify-between gap-3">
             <label class="inline-flex items-center gap-2 text-sm font-semibold text-white cursor-pointer">
               <input id="badgeToggle" type="checkbox" checked class="w-4 h-4 accent-sky-500 rounded cursor-pointer" />
@@ -163,7 +166,7 @@
       </section>
 
       <!-- Preview & Printable Card Column -->
-      <section class="lg:col-span-5">
+      <section class="preview-column lg:col-span-5 lg:sticky lg:top-6">
         <div class="print-card rounded-3xl bg-slate-900 border border-slate-800 p-5 sm:p-6 shadow-2xl">
           <!-- Card Header -->
           <div class="flex items-center justify-between gap-2 mb-4">
@@ -201,7 +204,7 @@
             <div id="captionUrl" class="text-xs text-slate-400 break-all mt-0.5">https://example.com</div>
           </div>
         </div>
-      </section>Z
+      </section>
     </main>
   </div>
 
